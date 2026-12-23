@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Record System Demo — Asjid’s Portfolio</title>
+  <link rel="stylesheet" href="patient-demo.css">
+  <link rel="stylesheet" href="page-transition.css">
+</head>
+<body>
+  <header class="demo-header">
+    <a href="patient-record.html">← Case study</a>
+    <span>Patient Record System</span>
+  </header>
+  <main>
+    <h1>Patient directory</h1>
+    <p class="notice">Practice records only. Use fictional information. Changes stay in this browser.</p>
+    <div class="directory">
+      <section aria-labelledby="records-title">
+        <h2 id="records-title">Records</h2>
+        <label>Find a record <input type="search" id="patient-search" placeholder="Name or registration ID"></label>
+        <p id="record-count" role="status"></p>
+        <ul id="patient-list"></ul>
+        <div class="actions">
+          <button type="button" id="new-patient">New record</button>
+          <button type="button" id="reset-patients" class="secondary">Reset demo</button>
+        </div>
+      </section>
+      <section aria-labelledby="editor-title">
+        <h2 id="editor-title">New record</h2>
+        <form id="patient-form">
+          <label>Patient name <input name="patientName" required maxlength="80"></label>
+          <label>Record status <select name="recordStatus"><option>Active</option><option>Follow-up</option><option>Closed</option></select></label>
+          <label>Practice notes <textarea name="notes" maxlength="500" rows="5"></textarea></label>
+          <div class="actions"><button type="submit">Save record</button></div>
+          <p id="patient-feedback" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="page-transition.js" defer></script>
+  <script src="patient-demo.js" defer></script>
+</body>
+</html>

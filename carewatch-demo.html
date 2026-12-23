@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareWatch Interactive Demo — Asjid’s Portfolio</title>
+  <link rel="stylesheet" href="carewatch-demo.css">
+  <link rel="stylesheet" href="page-transition.css">
+</head>
+<body class="warehouse-demo">
+  <header class="warehouse-header"><a href="carewatch.html">← Case study</a><span>CareWatch</span></header>
+  <main>
+    <h1>Nursing home quality</h1>
+    <p class="demo-notice">Interactive portfolio demo. All facilities and figures are fictional.</p>
+    <form class="warehouse-filters" aria-label="Dashboard filters">
+      <div><label for="state">State</label><select id="state"><option value="">All states</option><option>California</option><option>Illinois</option><option>Texas</option></select></div>
+      <div><label for="ownership">Ownership</label><select id="ownership"><option value="">All ownership types</option><option>Nonprofit</option><option>For-profit</option><option>Public</option></select></div>
+      <div><label for="period">Reporting month</label><select id="period"><option value="2">March 2026</option><option value="1">February 2026</option><option value="0">January 2026</option></select></div>
+      <button type="reset">Reset filters</button>
+    </form>
+    <p id="summary-status" class="warehouse-status" role="status"></p>
+    <dl class="warehouse-metrics">
+      <div><dt>Facilities</dt><dd id="facility-total"></dd></div>
+      <div><dt>Average rating out of 5</dt><dd id="rating-total"></dd></div>
+      <div><dt>Deficiencies</dt><dd id="deficiency-total"></dd></div>
+      <div><dt>Penalties</dt><dd id="penalty-total"></dd></div>
+    </dl>
+    <section class="warehouse-panel" aria-labelledby="trend-title">
+      <h2 id="trend-title">Monthly deficiencies</h2>
+      <p>All months for the selected state and ownership filters.</p>
+      <ul class="warehouse-chart" id="trend"></ul>
+    </section>
+    <section class="warehouse-panel" aria-labelledby="facility-title">
+      <h2 id="facility-title">Facilities</h2>
+      <p>Select a facility to see its reporting details.</p>
+      <div class="warehouse-table-wrap">
+        <table>
+          <thead><tr><th scope="col">Facility</th><th scope="col">State</th><th scope="col">Ownership</th><th scope="col">Rating</th><th scope="col">Deficiencies</th></tr></thead>
+          <tbody id="facility-rows"></tbody>
+        </table>
+      </div>
+      <div id="facility-detail" class="warehouse-detail" aria-live="polite" hidden></div>
+    </section>
+  </main>
+  <script src="page-transition.js" defer></script>
+  <script src="carewatch-demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+:root { color: #14253b; background: #edf2f7; font: 1rem/1.55 "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.demo-header { background: #173a62; color: #f4f8ff; padding: 12px max(16px, calc((100vw - 1060px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.demo-header a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+main { width: min(100% - 32px, 1060px); margin: 38px auto; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.045em; }
+h2 { margin: 0 0 16px; }
+.notice { margin-bottom: 22px; }
+.directory { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; }
+section { min-width: 0; background: #fbfdff; border: 1px solid #b2c3d6; padding: clamp(14px, 3vw, 28px); }
+form, label { display: grid; gap: 8px; }
+form { gap: 15px; }
+input, textarea, select, button { min-height: 44px; font: inherit; }
+input, textarea, select { width: 100%; color: inherit; border: 1px solid #687e97; background: white; padding: 8px 10px; }
+button { cursor: pointer; color: #fff; background: #173a62; border: 1px solid #173a62; padding: 8px 12px; }
+button.secondary { background: transparent; color: #173a62; }
+button:hover { filter: brightness(1.14); }
+:focus-visible { outline: 3px solid #2267a2; outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#patient-feedback { margin: 0; }
+#patient-list { list-style: none; margin: 12px 0 18px; padding: 0; }
+#patient-list li + li { margin-top: 6px; }
+#patient-list button { width: 100%; text-align: left; background: #edf4fc; color: #173a62; border-color: #a9bed5; overflow-wrap: anywhere; }
+#patient-list button[aria-pressed="true"] { border: 2px solid #173a62; }
+@media (max-width: 650px) { .directory { grid-template-columns: 1fr; } }

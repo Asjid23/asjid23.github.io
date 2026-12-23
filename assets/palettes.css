@@ -1,0 +1,12 @@
+:root[data-palette=violet] {
+  --page:#0e0a16;
+  --light:#9558ff;
+  --shade:#351863;
+  --accent:#d7ff72;
+}
+:root[data-palette=ember] {
+  --page:#150908; --shade:#621319; --light:#f44231; --accent:#ffbf88;
+}
+:root {
+  --page:#040e0d; --shade:#06453e; --light:#13a98f; --accent:#99ffdd;
+}

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040e0d">
+  <meta name="description" content="Asjid’s portfolio. BS Computer Science student at UMT and aspiring full-stack developer.">
+  <title>M. Asjid Asghar Shaheen — Full-Stack Development Portfolio</title>
+  <link rel="preload" href="assets/montserrat-500.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Reset only explicit refreshes. Shared links and browser history keep their targets.
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      const previous = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
+      window.addEventListener('pageshow', () => {
+        // Wait for the browser's own position restoration to finish.
+        requestAnimationFrame(() => {
+          window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+          history.scrollRestoration = previous;
+        });
+      }, {once: true});
+    }
+    if (!location.hash || location.hash === '#top') document.documentElement.classList.add('opening');
+  </script>
+  <script src="assets/palette.js"></script>
+  <link rel="stylesheet" href="assets/palettes.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="page-transition.css">
+</head>
+<body id="top">
+  <!-- Brand paths from Simple Icons 13.21.0: https://github.com/simple-icons/simple-icons/tree/13.21.0 -->
+  <svg class="social-symbols" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="brand-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="brand-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="brand-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="M. Asjid Asghar Shaheen, home">A.</a>
+      <button class="menu" aria-controls="links" aria-expanded="false">Menu</button>
+      <div class="nav-links" id="links">
+        <a href="#top">Home</a><a href="#about">About</a><a href="#career">Career</a>
+        <a href="#skills">Skills</a><a href="#education">Education</a><a href="#work">Work</a>
+        <a href="#experience">Experience</a><a href="#roadmap">Roadmap</a><a href="#journal">Journal</a>
+        <a href="#resume">Résumé</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="guides" aria-hidden="true">
+        <div class="guide-column"></div>
+        <div class="guide-row"></div>
+      </div>
+      <img class="portrait" src="assets/portrait.webp" width="1086" height="1448" alt="M. Asjid Asghar Shaheen in a black suit" fetchpriority="high">
+      <div class="intro">
+        <h1 id="name">M. Asjid Asghar Shaheen</h1>
+        <p class="role">Aspiring full-stack<br>developer</p>
+        <p class="lede">I build web interfaces, APIs, and the databases behind them.</p>
+        <div class="actions"><a class="button" href="#work">View work <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <div class="hero-secondary">
+            <a class="hero-link" href="#contact">Contact me</a>
+            <a class="hero-link" href="assets/asjid-resume.pdf" download>Résumé</a>
+          </div>
+          <ul class="hero-profiles social-profiles" aria-label="Homepage social profiles">
+            <li><a href="https://www.linkedin.com/in/asjid-asghar-5a2080209/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-linkedin"/></svg></a></li>
+            <li><a href="https://github.com/Asjid23" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-github"/></svg></a></li>
+            <li><a href="https://www.instagram.com/asjid_.x/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-instagram"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="study"><strong>BS Computer Science</strong><p>University of Management and Technology</p></div>
+      <div class="wordmark" aria-hidden="true"><span>A</span><span>S</span><span>J</span><span>I</span><span>D</span></div>
+    </section>
+    <section class="section work" aria-labelledby="work">
+
+      <div class="work-head" id="work" tabindex="-1"><h2 class="page-heading">Work</h2><label class="work-filter">Filter projects
+        <select id="project-filter" aria-label="Filter projects">
+          <option value="">All projects</option>
+          <option value="education">Education</option>
+          <option value="records">Records management</option>
+          <option value="analytics">Data analytics</option>
+          <option value="audio">Music player</option>
+        </select>
+      </label></div>
+      <p hidden id="empty" role="status">No projects match. Choose All projects to reset.</p>
+      <div class="record-wall" role="region" aria-label="Project record shelf">
+        <div class="player-nav">
+          <span id="record-position" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-label="Previous project" data-step="-1"><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" aria-label="Next project" data-step="1"><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      <div class="record-panels">
+      <article class="record-project" id="umt-panel" aria-labelledby="umt-rate-title" data-project="education">
+        <div class="record-copy">
+          <h3 id="umt-rate-title">UMT Rate</h3>
+          <p>A faculty directory and review platform for University of Management and Technology students.</p>
+          <span class="record-tech">Next.js · TypeScript · Supabase</span>
+          <p class="record-status">Working demo · Sample reviews</p>
+        </div>
+        <div class="record-visual">
+          <div class="vinyl" aria-hidden="true"></div>
+          <a class="record-cover" href="umt-rate.html" aria-label="Open the UMT Rate project">
+            <img src="assets/umt-rate-icon.png" width="64" height="64" alt="" loading="lazy">
+            <span class="cover-title">UMT<br>Rate</span>
+            <span class="cover-caption">Faculty ratings</span>
+          </a>
+        </div>
+        <div class="record-action"><a href="umt-rate.html">Case study <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="demo/umt-rate/" data-umt-demo>Try demo</a><a class="record-source" href="https://github.com/Asjid23/UMT-Rate" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="record-project patient-record" id="patient-panel" aria-labelledby="patient-title" data-project="records" hidden>
+        <div class="record-copy">
+          <h3 id="patient-title">Patient Record System</h3>
+          <p>A web application for finding, creating, and updating patient records.</p>
+          <span class="record-tech">Express · EJS · Sequelize · MySQL</span>
+          <p class="record-status">Working demo · Fictional records</p>
+        </div>
+        <div class="record-visual">
+          <div class="vinyl" aria-hidden="true"></div>
+          <a class="record-cover" href="patient-record.html" aria-label="Open the Patient Record System case study">
+            <span class="patient-cover-mark" aria-hidden="true">+</span>
+            <span class="cover-title">Patient<br>Records</span>
+            <span class="cover-caption">Records management</span>
+          </a>
+        </div>
+        <div class="record-action"><a href="patient-record.html">Case study <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="patient-demo.html">Try demo</a><a class="record-source" href="https://github.com/Asjid23/Patient-Record-System-WebApplication" target="_blank" rel="noopener">GitHub (private)</a></div>
+      </article>
+      <article class="record-project carewatch-record" id="carewatch-panel" aria-labelledby="carewatch-title" data-project="analytics" hidden>
+        <div class="record-copy">
+          <h3 id="carewatch-title">CareWatch</h3>
+          <p>A healthcare data warehouse and reporting pipeline for U.S. nursing home quality and compliance.</p>
+          <span class="record-tech">PySpark · Delta Lake · Databricks · Power BI</span>
+          <p class="record-status">Interactive demo · Sample data</p>
+        </div>
+        <div class="record-visual">
+          <div class="vinyl" aria-hidden="true"></div>
+          <a class="record-cover" href="carewatch.html" aria-label="Open the CareWatch case study">
+            <span class="carewatch-cover-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="cover-title">Care<br>Watch</span>
+            <span class="cover-caption">Healthcare analytics</span>
+          </a>
+        </div>
+        <div class="record-action"><a href="carewatch.html">Case study <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="carewatch-demo.html">Try demo</a><a class="record-source" href="https://github.com/Asjid23/CareWatch-Data-Warehouse" target="_blank" rel="noopener">GitHub (private)</a></div>
+      </article>
+      <article class="record-project symphony-record" id="symphony-panel" aria-labelledby="symphony-title" data-project="audio" hidden>
+        <div class="record-copy">
+          <h3 id="symphony-title">Symphony Music Player</h3>
+          <p>A C++ desktop music player adapted for the browser, with playable tracks and a library you can explore.</p>
+          <span class="record-tech">C++ · Qt · SQL Server / HTML Audio · JavaScript</span>
+          <p class="record-status">Playable browser adaptation</p>
+        </div>
+        <div class="record-visual">
+          <div class="vinyl" aria-hidden="true"></div>
+          <a class="record-cover" href="symphony.html" aria-label="Open the Symphony Music Player case study">
+            <span class="symphony-cover-mark" aria-hidden="true">♫</span>
+            <span class="cover-title">Symphony</span>
+            <span class="cover-caption">Music player</span>
+          </a>
+        </div>
+        <div class="record-action"><a href="symphony.html">Case study <svg aria-hidden="true" class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="symphony-demo.html">Try demo</a><a class="record-source" href="https://github.com/Asjid23/Symphony-Music-Player" target="_blank" rel="noopener">GitHub (private)</a></div>
+      </article>
+      </div>
+      <div class="record-shelf">
+        <button type="button" class="record-spine" aria-pressed="true" aria-controls="umt-panel" data-project="education"><span>UMT Rate</span></button>
+        <button type="button" class="record-spine patient-spine" aria-pressed="false" aria-controls="patient-panel" data-project="records"><span>Patient Record System</span></button>
+        <button type="button" class="record-spine carewatch-spine" aria-pressed="false" aria-controls="carewatch-panel" data-project="analytics"><span>CareWatch</span></button>
+        <button type="button" class="record-spine symphony-spine" aria-pressed="false" aria-controls="symphony-panel" data-project="audio"><span>Symphony</span></button>
+      </div>
+      
+      </div>
+    </section>
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <h2 class="page-heading" id="about-title">About me</h2>
+      <div class="about-story">
+        <p>I’m M. Asjid Asghar Shaheen, a BS Computer Science student at the University of Management and Technology. The part of software development I enjoy most is figuring out how a feature should behave and then building it. I like breaking a feature into decisions I can reason about in code. What information does it need? Which inputs should it accept? What should the user see when a search returns no results or a form needs correcting?</p>
+        <p><a href="umt-rate.html">UMT Rate</a> is a good example. Its faculty directory combines a text search with campus, school, and subject filters. The search also normalizes course names so different ways of writing a subject can match the same course. On the review side, the original app checks whether the user has an eligible UMT account, validates the rating and course details, and checks the comment before saving the review. The directory then uses the stored reviews to calculate each professor’s average rating and show subjects students have reviewed.</p>
+        <p>Reliability matters to me, especially when editing data. I also explored a different kind of data flow in the <a href="patient-record.html">Patient Record System</a>. Finding a record and updating it required an interface that made it clear which patient was open, as well as server routes and database models that kept related information associated with the right record.</p>
+      </div>
+    </section>
+    <section class="section about" id="skills" aria-labelledby="skills-title">
+      <h2 class="page-heading" id="skills-title">Skills</h2>
+      <div class="portfolio-detail">
+        <div><h3>Frontend · Applied in projects</h3><p>HTML, CSS, JavaScript, TypeScript, React, Next.js, and Tailwind CSS. See <a href="umt-rate.html">UMT Rate</a> for a directory with searchable faculty profiles and a review form.</p></div>
+        <div><h3>Backend and data · Applied in projects</h3><p>Node.js, Express, REST APIs, SQL, MySQL, PostgreSQL, and Supabase. See the <a href="patient-record.html">Patient Record System</a> for Express routes and linked MySQL models.</p></div>
+        <div><h3>Tools and coursework</h3><p>Git, GitHub, deployment, and some Bash. I’ve studied C++ and 8086 assembly as part of my computer science learning. <a href="symphony.html">Symphony</a> connects C++ to a working music player.</p></div>
+        <div><h3>Technical communication</h3><p>In the <a href="carewatch.html">CareWatch case study</a>, I explain how duplicate rows affect a report and how the pipeline handles repeat runs.</p></div>
+        <div><h3>Currently learning</h3><p>Repeatable database setup, automated browser testing, and clearer deployment documentation. These are the priorities in my <a href="#roadmap">career roadmap</a>.</p></div>
+      </div>
+    </section>
+    <section class="section about" id="education" aria-labelledby="education-title">
+      <h2 class="page-heading" id="education-title">Education</h2>
+      <ol class="education-history">
+        <li>
+          <h3>BS Computer Science</h3>
+          <p>University of Management and Technology</p>
+          <p>2024–present · Expected graduation in 2028</p>
+          <p>In Web Technologies, I’m applying responsive design and JavaScript to this portfolio. Adapting a desktop player for the browser also gave me practice linking audio events to playback controls.</p>
+        </li>
+        <li>
+          <h3>A Levels</h3>
+          <p>The City School, Ravi Campus</p>
+          <p>Completed in 2024 · Computer Science, Mathematics, and Business</p>
+        </li>
+        <li>
+          <h3>O Levels</h3>
+          <p>American Lycetuff School</p>
+          <p>Completed in 2022 · Computer Science</p>
+        </li>
+      </ol>
+    </section>
+    <section class="section about" id="career"><h2>Career</h2>        <div class="about-story">
+          <h3>Why full-stack development</h3>
+          <p>I chose full-stack development because I enjoy following a feature from the first user action to the final result. In UMT Rate, for example, a review starts in a form, passes through server-side checks, becomes a stored record, and affects the rating a visitor sees. Working across those steps helps me understand how a decision in the interface affects the backend and how the data model shapes what the interface can show.</p>
+          <p>I’m drawn to education and record management tools, where clear search results and reliable updates matter. I can already connect forms to APIs and SQL models. My next step is to test those connections automatically and make deployments repeatable. My next goal is a full-stack development internship where I can build features across those layers and improve how I test, deploy, and maintain them.</p>
+        </div>
+</section>
+    <section class="section about" id="experience" aria-labelledby="experience-title">
+      <h2 class="page-heading" id="experience-title">Project experience</h2>
+      <div class="portfolio-detail">
+        <p>Selected work from my computer science studies and independent practice.</p>
+        <div><h3><a href="umt-rate.html">UMT Rate</a></h3><p>I connected a faculty directory and review form to Supabase. The workflow takes a student from finding a lecturer to seeing an average rating based on stored reviews.</p></div>
+        <div><h3><a href="patient-record.html">Patient Record System</a></h3><p>I worked on the flow from searching for a patient to saving an update. Express handles the requests and Sequelize maps related MySQL records.</p></div>
+        <div><h3><a href="symphony.html">Symphony Music Player</a></h3><p>I worked with Qt for the desktop player, then adapted the playback controls for the web. The browser demo uses HTML audio for playback and local storage for saved playlists.</p></div>
+      </div>
+    </section>
+    <section class="section about" id="roadmap" aria-labelledby="roadmap-title">
+      <h2 class="page-heading" id="roadmap-title">Career roadmap</h2>
+      <div class="portfolio-detail">
+        <ol class="portfolio-list">
+          <li><strong>Months 1–2 · Planned</strong><p>Write a database migration and repeatable seed script for a sample app. Use the <a href="https://dev.mysql.com/doc/">MySQL documentation</a> and demonstrate a clean setup from an empty database.</p></li>
+          <li><strong>Months 3–4 · Planned</strong><p>Follow <a href="https://playwright.dev/docs/intro">Playwright’s guides</a> to automate a complete create, search, and update flow, including invalid input and keyboard navigation.</p></li>
+          <li><strong>Months 5–6 · Planned</strong><p>Use the <a href="https://docs.github.com/en/pages">GitHub Pages guide</a> to publish a tested static demo. Confirm that its project links and at least one deep link work from a clean browser session, then document the deployment steps.</p></li>
+          <li><strong>Months 7–8 · Planned</strong><p>Prepare for full-stack internships. Record a short <a href="umt-rate.html">UMT Rate</a> walkthrough that traces a review from the form to the database. Rehearse explaining validation and one design trade-off, then use the walkthrough in three tailored applications.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section about" id="journal" aria-labelledby="journal-title">
+      <h2 class="page-heading" id="journal-title">Learning journal</h2>
+      <div class="portfolio-detail">
+        
+        <details><summary>Serving a Next.js demo</summary><p class="journal-meta"><time datetime="2026-12-22">22 December 2026</time> · Static routing</p><p>Opening the portfolio with a file URL caused the demo route to fail. Serving the export over HTTP taught me how the directory URL resolves to its index page. The <a href="umt-rate.html">case study</a> links to the correct demo entry for each opening method. My next check is whether deep links work after deployment.</p></details>
+        <details><summary>Landing on the Work section</summary><p class="journal-meta"><time datetime="2026-12-22">22 December 2026</time> · Responsive navigation</p><p>The old scroll target left a strip of the hero visible. I learned to align the target with the sticky header by anchoring the <a href="#work">Work heading</a> and putting the project buttons above the cover on phones. I’d extend the check to resizing while the section is open.</p></details>
+        <details><summary>Separating demo data</summary><p class="journal-meta"><time datetime="2026-12-22">22 December 2026</time> · Browser storage</p><p>The original app included MySQL models, so a visitor needed a database to try it. The <a href="patient-demo.html">patient demo</a> lets visitors search and edit fictional records in the browser. This made the difference between testing the interface and testing the server clearer. A repeatable database seed would help me test the original server routes.</p></details>
+      </div>
+    </section>
+    <section class="section about" id="resume" aria-labelledby="resume-title">
+      <h2 class="page-heading" id="resume-title">Résumé</h2>
+      <div class="about-story">
+        <p>I’m a BS Computer Science student at UMT, with expected graduation in 2028. I’m looking for a full-stack internship where I can build, test, and maintain features across the interface, server, and database.</p>
+        <p class="resume-links"><a href="assets/asjid-resume.pdf" download>Download résumé (PDF)</a><a href="https://github.com/Asjid23" target="_blank" rel="noopener">GitHub profile ↗</a><a href="https://www.linkedin.com/in/asjid-asghar-5a2080209/" target="_blank" rel="noopener">LinkedIn profile ↗</a></p>
+      </div>
+    </section>
+    <section class="section about" id="contact" aria-labelledby="contact-title">
+  <h2 class="page-heading" id="contact-title">Contact</h2>
+  <div class="contact-content"><p>Get in touch to talk about full-stack development, projects, or internship opportunities.</p>
+  <a class="email" href="mailto:asjidshaheen51@gmail.com">asjidshaheen51@gmail.com ↗</a>
+  <ul class="contact-profiles social-profiles" aria-label="Social and developer profiles">
+    <li><a href="https://www.linkedin.com/in/asjid-asghar-5a2080209/" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-linkedin"/></svg>LinkedIn <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/Asjid23" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-github"/></svg>GitHub <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://www.instagram.com/asjid_.x/" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-instagram"/></svg>Instagram <span aria-hidden="true">↗</span></a></li>
+  </ul>
+  <noscript><p>Use the email link above to get in touch. The contact form requires JavaScript.</p></noscript>
+  <form id="contact-form" class="contact-form" action="https://formspree.io/f/xzegkagw" method="post" aria-describedby="contact-note" hidden>
+    <p id="contact-note">Your message and email address are sent through Formspree so I can reply.</p>
+    <label><span id="contact-name-label">Name</span> <input name="name" aria-labelledby="contact-name-label" autocomplete="name" required maxlength="100"></label>
+    <label><span id="contact-email-label">Email</span> <input name="email" aria-labelledby="contact-email-label" type="email" autocomplete="email" required></label>
+    <label><span id="contact-subject-label">Subject</span> <input name="subject" aria-labelledby="contact-subject-label" required maxlength="140"></label>
+    <label><span id="contact-message-label">Message</span> <textarea name="message" aria-labelledby="contact-message-label" required maxlength="2000" rows="4"></textarea></label>
+    <button class="button" type="submit">Send message</button>
+    <p id="contact-status" role="status"></p>
+  </form></div>
+</section>
+  </main>
+  <footer class="footer shell">
+    <p>© M. Asjid Asghar Shaheen</p>
+        <div class="palettes" role="group" aria-label="Color palette">
+          <button type="button" data-tone="violet" aria-label="Violet palette" title="Violet" aria-pressed="false"></button>
+          <button type="button" data-tone="ember" aria-label="Ember palette" title="Ember" aria-pressed="false"></button>
+          <button type="button" data-tone="jade" aria-label="Jade palette" title="Jade" aria-pressed="true"></button>
+        </div>
+    <ul class="social-profiles footer-profiles" aria-label="Footer social profiles">
+      <li><a href="https://www.linkedin.com/in/asjid-asghar-5a2080209/" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-linkedin"/></svg>LinkedIn <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/Asjid23" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-github"/></svg>GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.instagram.com/asjid_.x/" target="_blank" rel="noopener"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18"><use href="#brand-instagram"/></svg>Instagram <span aria-hidden="true">↗</span></a></li>
+    </ul>
+    <a href="#top">Back to top <span aria-hidden="true">&nbsp;↑</span></a>
+  </footer>
+  <script src="page-transition.js" defer></script>
+  <script src="home.js" defer></script>
+</body>
+</html>
