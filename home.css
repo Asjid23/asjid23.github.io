@@ -82,7 +82,7 @@ time,.email {display:inline-block;margin:10px 0}
   background-image: linear-gradient(145deg, #fffaf047 22%, #8a79521c 22.4%, transparent 33%),
     radial-gradient(ellipse at 45% 20%, #fbf6ea, transparent 78%);
 }
-.record-copy h3 { font: 500 clamp(1.75rem, 4vw, 3.65rem)/1 var(--display); letter-spacing: -.05em; margin: 0 0 12px; }
+.record-copy h3 { font: 500 clamp(1.75rem, 4vw, 3.65rem)/1.07 var(--display); letter-spacing: -.035em; margin: 0 0 12px; }
 .record-copy p { max-width: 42ch; }
 .record-tech { display: block; margin-top: 16px; font: 600 .9rem/1.5 var(--body); }
 .record-status {margin:6px 0 0;color:#385744;font-size:.82rem;line-height:1.4}
@@ -95,7 +95,7 @@ time,.email {display:inline-block;margin:10px 0}
   text-decoration: none; z-index: 1;
 }
 .record-cover img { width: 37%; height: auto; display: block; }
-.cover-title { font: 500 clamp(1.8rem, 4vw, 3.6rem)/.84 var(--display); letter-spacing: -.085em; }
+.cover-title { font: 500 clamp(1.8rem, 4vw, 3.6rem)/.98 var(--display); letter-spacing: -.04em; }
 .cover-caption { font: 700 clamp(.58rem, 1vw, .72rem)/1 var(--label); text-transform: uppercase; letter-spacing: .09em; }
 .vinyl {
   position: absolute; inset: 4%; border: 1px solid #111; border-radius: 50%; pointer-events: none;
@@ -128,19 +128,23 @@ time,.email {display:inline-block;margin:10px 0}
   .record-action a:hover .arrow {transform:translateX(3px)}
 }
 .record-wall :focus-visible { outline-color: #14634b; }
-.record-shelf { grid-column: 1 / -1; padding-inline: 4%; border-bottom: 13px solid #faf3e5; box-shadow: 0 12px 12px -11px #544835b8; }
+.record-shelf {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px;
+  margin-top:32px;padding:16px 4% 0;border-bottom:13px solid #faf3e5;
+  box-shadow:0 12px 12px -11px #544835b8;
+}
 .record-spine {
   --spine-color:#18513d;
   --spine-highlight:#236b52;
   --spine-edge:#133f31;
   --spine-lift:0px;
-  display:grid;min-width:48px;min-height:104px;padding:0;border:0;background:transparent;
-  color:#f0fff4;font:600 .825rem/1.2 var(--body);cursor:pointer;
+  display:grid;min-width:0;min-height:66px;padding:0;border:0;background:transparent;
+  color:#f0fff4;font:650 clamp(.95rem,1.3vw,1.08rem)/1.25 var(--body);cursor:pointer;
 }
 .record-spine[hidden] {display:none}
 .record-spine > span {
-  display:grid;place-items:center;padding:9px;writing-mode:vertical-rl;
-  background:var(--spine-color);border:1px solid var(--spine-edge);
+  display:grid;place-items:center start;padding:10px clamp(10px,1.4vw,18px);
+  background:var(--spine-color);border:1px solid var(--spine-edge);text-align:left;
   transform:translateY(var(--spine-lift));
   transition:transform .28s var(--ease),background-color .25s ease,box-shadow .25s ease;
 }
@@ -193,8 +197,6 @@ time,.email {display:inline-block;margin:10px 0}
 .record-cover {transition:transform .36s var(--ease)}
 .record-cover:is(:hover,:focus-visible) {transform:rotate(-3deg) translateY(-4px)}
 .record-project[hidden] { display: none; }
-.record-shelf { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-.record-spine { height: 156px; }
 .patient-record .record-cover { background-color: #173a62; }
 .patient-spine {--spine-color:#173a62;--spine-highlight:#235381;--spine-edge:#173a62}
 .patient-record .record-cover { background-image: repeating-linear-gradient(135deg, transparent 0 14px, #a2d8ff32 15px 16px); border-color: #4a769e; }
@@ -203,6 +205,7 @@ time,.email {display:inline-block;margin:10px 0}
 .carewatch-record .record-cover { color: #fff5dd; background-color: #713616; border-color: #a46537; }
 .carewatch-spine {color:#fff5dd;--spine-color:#713616;--spine-highlight:#8a481f;--spine-edge:#a46537}
 .carewatch-record .record-cover { background-image: repeating-linear-gradient(135deg, transparent 0 22px, #ffdca82c 23px 24px); }
+.carewatch-record .cover-title {font-size:clamp(1.2rem,3vw,2.6rem)}
 .carewatch-cover-mark { width: 40%; aspect-ratio: 2; display: flex; align-items: end; gap: 8%; color: #ffd697; }
 .carewatch-cover-mark i { display: block; width: 18%; height: 34%; background: currentColor; }
 .carewatch-cover-mark i:nth-child(2) { height: 58%; }
@@ -291,7 +294,6 @@ time,.email {display:inline-block;margin:10px 0}
 }
 
 
-.record-shelf {padding-top:12px}
 
 .record-action {z-index:1}
 .contact-form small {color:#ff9b81}
@@ -320,10 +322,8 @@ time,.email {display:inline-block;margin:10px 0}
   .record-copy {align-self:start}
   .record-action a {font-size:.9rem;gap:8px;padding:8px 12px;min-height:44px}
   .record-tech {margin-top:8px;font-size:.8rem}
-  .record-shelf {margin-top:20px}
+  .record-shelf {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;padding-inline:0}
   .record-visual {grid-column:1;grid-row:3;width:min(68%,200px);margin-left:10%;margin-top:12px}
-  .record-shelf {padding-inline:0}
-  .record-spine {font-size:.73rem;min-width:44px;height:142px}
   .record-action {grid-row:2}
   .record-project {gap:14px}
   .record-copy p {max-width:none}
@@ -595,4 +595,5 @@ details p {padding-bottom:16px}
   .record-wall {padding-inline:16px}
   .record-action {gap:8px}
   .record-action a {padding-inline:10px}
+  .record-spine > span {padding-inline:8px}
 }
